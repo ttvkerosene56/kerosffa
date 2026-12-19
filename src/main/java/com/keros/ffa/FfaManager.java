@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -15,6 +16,8 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -26,10 +29,11 @@ public final class FfaManager {
     private final JavaPlugin plugin;
     private final Set<UUID> activePlayers = new HashSet<>();
     private final Map<UUID, PlayerState> savedStates = new HashMap<>();
+    private final Set<UUID> portalLocked = new HashSet<>();
     private final Random random = new Random();
     private List<ItemStack> kit = List.of();
+    private Set<Material> portalBlocks = Set.of();
     private GameMode gameMode = GameMode.SURVIVAL;
-    private boolean joinEnabled = true;
     private boolean preventItemDrop = true;
 
     public FfaManager(JavaPlugin plugin) {
@@ -37,18 +41,14 @@ public final class FfaManager {
     }
 
     public void reloadSettings() {
-        joinEnabled = plugin.getConfig().getBoolean("join-enabled", true);
         preventItemDrop = plugin.getConfig().getBoolean("prevent-item-drop", true);
         gameMode = parseGameMode(plugin.getConfig().getString("game-mode", "SURVIVAL"));
         kit = parseKit(plugin.getConfig().getStringList("kit"));
+        portalBlocks = parsePortalBlocks(plugin.getConfig().getStringList("portal-blocks"));
     }
 
     public boolean isActive(Player player) {
         return activePlayers.contains(player.getUniqueId());
-    }
-
-    public boolean isJoinEnabled() {
-        return joinEnabled;
     }
 
     public boolean preventItemDrop() {
@@ -59,7 +59,19 @@ public final class FfaManager {
         return plugin.getConfig().getString("server-name", "FFA");
     }
 
-    public void join(Player player) {
+    public boolean shouldEnterPortal(Player player) {
+        UUID id = player.getUniqueId();
+        if (activePlayers.contains(id)) {
+            return false;
+        }
+        if (!isPortalLocation(player)) {
+            portalLocked.remove(id);
+            return false;
+        }
+        return !portalLocked.contains(id);
+    }
+
+    public void enterFfa(Player player) {
         UUID id = player.getUniqueId();
         if (activePlayers.contains(id)) {
             return;
@@ -72,21 +84,23 @@ public final class FfaManager {
                 player.getGameMode()
         ));
         activePlayers.add(id);
+        portalLocked.remove(id);
         player.getInventory().clear();
         player.setGameMode(gameMode);
         giveKit(player);
         player.teleport(randomSpawn(player));
     }
 
-    public void leave(Player player) {
+    public void returnToLobby(Player player) {
         UUID id = player.getUniqueId();
         if (!activePlayers.remove(id)) {
             return;
         }
 
         PlayerState state = savedStates.remove(id);
+        portalLocked.add(id);
         if (state != null) {
-            restore(player, state);
+            restore(player, state, true);
         }
     }
 
@@ -95,11 +109,13 @@ public final class FfaManager {
             Player player = Bukkit.getPlayer(id);
             PlayerState state = savedStates.get(id);
             if (player != null && player.isOnline() && state != null) {
-                restore(player, state);
+                restore(player, state, true);
+                portalLocked.add(id);
             }
         }
         activePlayers.clear();
         savedStates.clear();
+        portalLocked.clear();
     }
 
     public void handleDeath(PlayerDeathEvent event) {
@@ -112,12 +128,21 @@ public final class FfaManager {
 
     public void handleRespawn(PlayerRespawnEvent event) {
         Player player = event.getPlayer();
-        if (!isActive(player)) {
+        UUID id = player.getUniqueId();
+        if (!activePlayers.contains(id)) {
             return;
         }
-        event.setRespawnLocation(randomSpawn(player));
-        player.getInventory().clear();
-        giveKit(player);
+
+        PlayerState state = savedStates.remove(id);
+        activePlayers.remove(id);
+        portalLocked.add(id);
+        if (state == null) {
+            return;
+        }
+
+        event.setRespawnLocation(state.location());
+        restore(player, state, false);
+        sendMessage(player, "died");
     }
 
     public List<String> onlinePlayerNames() {
@@ -138,12 +163,20 @@ public final class FfaManager {
         recipient.sendMessage(Component.text(message, NamedTextColor.YELLOW));
     }
 
-    private void restore(Player player, PlayerState state) {
+    private boolean isPortalLocation(Player player) {
+        Block block = player.getLocation().getBlock();
+        return portalBlocks.contains(block.getType())
+                || portalBlocks.contains(block.getRelative(BlockFace.DOWN).getType());
+    }
+
+    private void restore(Player player, PlayerState state, boolean teleport) {
         player.getInventory().clear();
         player.getInventory().setContents(state.contents());
         player.getInventory().setArmorContents(state.armorContents());
         player.setGameMode(state.gameMode());
-        player.teleport(state.location());
+        if (teleport) {
+            player.teleport(state.location());
+        }
     }
 
     private Location randomSpawn(Player player) {
@@ -184,11 +217,24 @@ public final class FfaManager {
 
     private GameMode parseGameMode(String value) {
         try {
-            return GameMode.valueOf(value.toUpperCase());
+            return GameMode.valueOf(value.toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException exception) {
             plugin.getLogger().warning("Invalid game-mode: " + value);
             return GameMode.SURVIVAL;
         }
+    }
+
+    private Set<Material> parsePortalBlocks(List<String> entries) {
+        Set<Material> materials = new HashSet<>();
+        for (String entry : entries) {
+            Material material = Material.matchMaterial(entry.trim());
+            if (material == null) {
+                plugin.getLogger().warning("Invalid portal block: " + entry);
+                continue;
+            }
+            materials.add(material);
+        }
+        return materials;
     }
 
     private List<ItemStack> parseKit(List<String> entries) {

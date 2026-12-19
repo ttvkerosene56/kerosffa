@@ -7,7 +7,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 
 public final class FfaCommand implements CommandExecutor {
     private final KerosFFA plugin;
@@ -26,53 +25,11 @@ public final class FfaCommand implements CommandExecutor {
         }
 
         switch (args[0].toLowerCase(Locale.ROOT)) {
-            case "join" -> join(sender);
-            case "leave" -> leave(sender);
             case "list" -> list(sender);
             case "reload" -> reload(sender);
             default -> sendUsage(sender);
         }
         return true;
-    }
-
-    private void join(CommandSender sender) {
-        if (!(sender instanceof Player player)) {
-            sendPlayerOnly(sender);
-            return;
-        }
-        if (!player.hasPermission("kerosffa.join")) {
-            sendNoPermission(sender);
-            return;
-        }
-        if (!manager.isJoinEnabled()) {
-            manager.sendMessage(player, "join-disabled");
-            return;
-        }
-        if (manager.isActive(player)) {
-            manager.sendMessage(player, "already-joined");
-            return;
-        }
-
-        manager.join(player);
-        manager.sendMessage(player, "joined");
-    }
-
-    private void leave(CommandSender sender) {
-        if (!(sender instanceof Player player)) {
-            sendPlayerOnly(sender);
-            return;
-        }
-        if (!player.hasPermission("kerosffa.leave")) {
-            sendNoPermission(sender);
-            return;
-        }
-        if (!manager.isActive(player)) {
-            manager.sendMessage(player, "not-joined");
-            return;
-        }
-
-        manager.leave(player);
-        manager.sendMessage(player, "left");
     }
 
     private void list(CommandSender sender) {
@@ -105,15 +62,11 @@ public final class FfaCommand implements CommandExecutor {
         manager.sendMessage(sender, "reloaded");
     }
 
-    private void sendPlayerOnly(CommandSender sender) {
-        sender.sendMessage(Component.text("Only players can use this command.", NamedTextColor.RED));
-    }
-
     private void sendNoPermission(CommandSender sender) {
         sender.sendMessage(Component.text("You do not have permission to do that.", NamedTextColor.RED));
     }
 
     private void sendUsage(CommandSender sender) {
-        sender.sendMessage(Component.text("Usage: /ffa <join|leave|list|reload>", NamedTextColor.YELLOW));
+        sender.sendMessage(Component.text("Usage: /ffa <list|reload>", NamedTextColor.YELLOW));
     }
 }
