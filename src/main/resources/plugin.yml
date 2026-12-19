@@ -1,0 +1,6 @@
+name: KerosFFA
+version: '1.0.0'
+main: com.keros.ffa.KerosFFA
+api-version: '1.21'
+description: Kero's FFA
+authors: [ttvkerosene56]
