@@ -15,7 +15,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.command.CommandSender;
@@ -25,6 +24,7 @@ import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import com.keros.ffa.premium.KitManager;
+import com.keros.ffa.premium.PlayerData;
 
 public final class FfaManager {
     private final JavaPlugin plugin;
@@ -39,13 +39,20 @@ public final class FfaManager {
     private GameMode gameMode = GameMode.SURVIVAL;
     private boolean preventItemDrop = true;
     private KitManager kitManager;
+    private final PlayerData playerData;
+    private LeaderboardManager leaderboardManager;
 
-    public FfaManager(JavaPlugin plugin) {
+    public FfaManager(JavaPlugin plugin, PlayerData playerData) {
         this.plugin = plugin;
+        this.playerData = playerData;
     }
 
     public void setKitManager(KitManager kitManager) {
         this.kitManager = kitManager;
+    }
+
+    public void setLeaderboardManager(LeaderboardManager leaderboardManager) {
+        this.leaderboardManager = leaderboardManager;
     }
 
     public void reloadSettings() {
@@ -158,8 +165,17 @@ public final class FfaManager {
     }
 
     public void handleDeath(PlayerDeathEvent event) {
-        if (!isActive(event.getEntity())) {
+        Player victim = event.getEntity();
+        if (!isActive(victim)) {
             return;
+        }
+
+        Player killer = victim.getKiller();
+        if (killer != null && isActive(killer) && !killer.getUniqueId().equals(victim.getUniqueId())) {
+            playerData.addKill(killer.getUniqueId());
+            if (leaderboardManager != null) {
+                leaderboardManager.refresh();
+            }
         }
         event.getDrops().clear();
         event.setDroppedExp(0);
@@ -255,28 +271,7 @@ public final class FfaManager {
     }
 
     private Location parseLocation(String value) {
-        if (value == null || value.isBlank()) {
-            return null;
-        }
-
-        String[] parts = value.split(",");
-        if (parts.length != 4) {
-            return null;
-        }
-
-        World world = Bukkit.getWorld(parts[0].trim());
-        if (world == null) {
-            return null;
-        }
-
-        try {
-            double x = Double.parseDouble(parts[1].trim());
-            double y = Double.parseDouble(parts[2].trim());
-            double z = Double.parseDouble(parts[3].trim());
-            return new Location(world, x, y, z);
-        } catch (NumberFormatException exception) {
-            return null;
-        }
+        return LocationParser.parse(value);
     }
 
     private void giveKit(Player player) {
