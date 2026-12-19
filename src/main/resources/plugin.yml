@@ -1,5 +1,5 @@
 name: KerosFFA
-version: '1.2.0'
+version: '1.3.0'
 main: com.keros.ffa.KerosFFA
 api-version: '1.21'
 description: Kero's FFA
@@ -12,7 +12,25 @@ commands:
   lobby:
     description: Kero's FFA lobby commands
     usage: '/lobby set <x> <y> <z>'
+  kit:
+    description: Open the premium kit menu or claim a kit
+    usage: '/kit [name]'
+  rank:
+    description: View or set ranks
+    usage: '/rank [list|get <player>|set <player> <rank>]'
+  daily:
+    description: Claim your daily rank reward or see the rewards
+    usage: '/daily [info]'
+  crate:
+    description: Crate keys, opening and setup
+    usage: '/crate <keys|list|open|give|take|set|remove>'
 permissions:
+  kerosffa.daily:
+    description: Allows claiming daily rank rewards
+    default: true
+  kerosffa.kit:
+    description: Allows using premium kits
+    default: true
   kerosffa.list:
     description: Allows listing FFA players
     default: true

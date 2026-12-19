@@ -1,0 +1,203 @@
+# Ranks, premium kits and crates for Kero's FFA.
+# Reload with /ffa reload. Use lowercase ids with no dots or spaces.
+# Colors use & codes (&a, &6, &l ...).
+
+# Daily rank rewards. cooldown-hours is the time between rewards (24 = once a day).
+# auto-claim: true = keys are given automatically (on join, and every minute while online).
+#             false = players run /daily to claim.
+daily:
+  enabled: true
+  auto-claim: true
+  cooldown-hours: 24
+
+# Name shown for players who have no rank yet.
+default-rank-name: "&7Member"
+
+# Exactly 3 ranks, LOWEST to HIGHEST. Change "name" to whatever you want (& color codes work).
+# Leave the ids (rank1, rank2, rank3) alone: they are what is saved for players and used in
+# permissions. A player's rank is the higher of:
+#   - the rank set with /rank set <player> <rank>   (id or name both work)
+#   - the highest permission node kerosffa.rank.<id> they have (LuckPerms etc)
+# Note: ops count as having every kerosffa.rank.* node, so ops are always top rank.
+#
+# daily-rewards: crate keys the rank gets every day, as "crate id: amount". Edit freely when your
+# prices change, add several crates per rank, or remove the section / set 0 for no reward.
+# Players only get the rewards of their CURRENT rank (they do not stack with lower ranks).
+# Apply changes with /ffa reload.
+ranks:
+  rank1:
+    name: "&aVIP"
+    daily-rewards:
+      common: 1
+  rank2:
+    name: "&bMVP"
+    daily-rewards:
+      legendary: 1
+  rank3:
+    name: "&6Elite"
+    daily-rewards:
+      legendary: 1
+
+# Kit item format:  MATERIAL[:amount[:enchant=level,enchant=level]]
+#   "DIAMOND_SWORD::sharpness=3,unbreaking=2"   (empty amount = 1)
+#   "ARROW:32"
+# Armor pieces are auto-equipped.
+# rank:       lowest rank that can use the kit (rank1/rank2/rank3), or "none" for everyone
+# cooldown:   seconds between uses (rank use only)
+# crate-only: true = not available by rank, only through one-time uses won from crates
+# One-time uses from crates ignore rank and cooldown and are used up when you get the kit.
+kits:
+  starter:
+    display: "&7Starter Kit"
+    icon: IRON_SWORD
+    rank: none
+    cooldown: 300
+    items:
+      - "IRON_SWORD"
+      - "BOW"
+      - "ARROW:24"
+      - "IRON_HELMET"
+      - "IRON_CHESTPLATE"
+      - "IRON_LEGGINGS"
+      - "IRON_BOOTS"
+      - "COOKED_BEEF:16"
+  rank1_kit:
+    display: "&aRank 1 Kit"
+    icon: DIAMOND_SWORD
+    rank: rank1
+    cooldown: 600
+    items:
+      - "DIAMOND_SWORD::sharpness=1"
+      - "BOW::power=1"
+      - "ARROW:32"
+      - "IRON_HELMET::protection=1"
+      - "IRON_CHESTPLATE::protection=1"
+      - "IRON_LEGGINGS::protection=1"
+      - "IRON_BOOTS::protection=1"
+      - "GOLDEN_APPLE:2"
+      - "COOKED_BEEF:16"
+  rank2_kit:
+    display: "&bRank 2 Kit"
+    icon: DIAMOND_CHESTPLATE
+    rank: rank2
+    cooldown: 900
+    items:
+      - "DIAMOND_SWORD::sharpness=2"
+      - "BOW::power=2"
+      - "ARROW:48"
+      - "DIAMOND_HELMET"
+      - "DIAMOND_CHESTPLATE"
+      - "DIAMOND_LEGGINGS"
+      - "DIAMOND_BOOTS"
+      - "GOLDEN_APPLE:4"
+      - "ENDER_PEARL:2"
+      - "COOKED_BEEF:32"
+  rank3_kit:
+    display: "&6Rank 3 Kit"
+    icon: NETHERITE_SWORD
+    rank: rank3
+    cooldown: 1200
+    items:
+      - "NETHERITE_SWORD::sharpness=3"
+      - "BOW::power=3,punch=1"
+      - "ARROW:64"
+      - "NETHERITE_HELMET::protection=2"
+      - "NETHERITE_CHESTPLATE::protection=2"
+      - "NETHERITE_LEGGINGS::protection=2"
+      - "NETHERITE_BOOTS::protection=2"
+      - "SHIELD"
+      - "GOLDEN_APPLE:6"
+      - "ENDER_PEARL:4"
+      - "COOKED_BEEF:32"
+  shadow_kit:
+    display: "&5Shadow Assassin Kit"
+    icon: NETHERITE_AXE
+    crate-only: true
+    cooldown: 1800
+    items:
+      - "NETHERITE_SWORD::sharpness=4,sweeping_edge=2"
+      - "CROSSBOW::quick_charge=2"
+      - "ARROW:32"
+      - "NETHERITE_HELMET::protection=3"
+      - "NETHERITE_CHESTPLATE::protection=3"
+      - "NETHERITE_LEGGINGS::protection=3"
+      - "NETHERITE_BOOTS::protection=3,feather_falling=3"
+      - "ENDER_PEARL:8"
+      - "GOLDEN_APPLE:8"
+  titan_kit:
+    display: "&cTitan Kit"
+    icon: NETHERITE_CHESTPLATE
+    crate-only: true
+    cooldown: 1800
+    items:
+      - "NETHERITE_AXE::sharpness=5"
+      - "SHIELD::unbreaking=3"
+      - "NETHERITE_HELMET::protection=4"
+      - "NETHERITE_CHESTPLATE::protection=4"
+      - "NETHERITE_LEGGINGS::protection=4"
+      - "NETHERITE_BOOTS::protection=4"
+      - "ENCHANTED_GOLDEN_APPLE:2"
+      - "GOLDEN_APPLE:8"
+
+# Keys are a saved number per player (a currency, not an item). Give them with
+#   /crate give <player> <crate> [amount]     check with /crate keys
+# Opening a crate (right/left-click its block, or /crate open <crate>) shows a 3-row GUI with
+# the crate's kits in the middle row (max 9). Click one to spend 1 key and get ONE use of it.
+# Place a crate block: look at a block -> /crate set <crate>     Remove: /crate remove
+crates:
+  common:
+    display: "&aCommon Crate"
+    rewards:
+      - rank1_kit
+      - shadow_kit
+      - titan_kit
+  legendary:
+    display: "&6Legendary Crate"
+    rewards:
+      - rank2_kit
+      - rank3_kit
+      - shadow_kit
+      - titan_kit
+
+messages:
+  daily-claimed: "Daily reward for {rank}: {rewards}"
+  daily-wait: "You can claim your next daily reward in {time}."
+  daily-no-rank: "&cYou need a rank to get daily rewards."
+  daily-none: "&cThe {rank} rank has no daily reward."
+  daily-disabled: "&cDaily rewards are turned off."
+  daily-ready: "Your daily reward is ready! Use /daily to claim it."
+  daily-info-header: "Daily rank rewards (every {time}):"
+  daily-info-line: "&7- {rank}&7: &f{rewards}"
+  no-permission: "&cYou do not have permission to do that."
+  player-only: "&cOnly players can use this command."
+  player-not-found: "&cPlayer '{player}' was not found."
+  menu-title: "&8Premium Kits"
+  kit-unknown: "&cThere is no kit called '{kit}'."
+  kit-claimed: "You received {kit} kit items!"
+  kit-claimed-once: "You used a one-time {kit}! You have {left} left."
+  kit-queued: "{kit} selected! You will get it when you enter the FFA."
+  kit-cooldown: "{kit} is on cooldown for {time}."
+  kit-no-access: "You need the {rank} rank to use {kit}."
+  kit-crate-only: "{kit} can only be won from crates."
+  rank-own: "Your rank: {rank}"
+  rank-get: "{player}'s rank: {rank}"
+  rank-set: "{player}'s rank is now {rank}"
+  rank-received: "Your rank is now {rank}"
+  rank-unknown: "&cUnknown rank '{rank}'. Use /rank list."
+  rank-list: "Ranks (lowest to highest): {ranks}"
+  crate-no-key: "You need a key for the {crate} crate."
+  crate-title: "{crate} &8- Keys: &f{keys}"
+  crate-chosen: "You chose {kit} from the {crate} crate! It is a one-time use - open /kit to claim it."
+  crate-unknown: "&cUnknown crate '{crate}'."
+  crate-list: "Crates: {crates}"
+  crate-keys-header: "Your crate keys:"
+  crate-keys-line: "&7- {crate}&7: &f{amount}"
+  crate-no-block: "&cLook at a block (within 6 blocks) first."
+  crate-set: "That block is now a {crate} crate."
+  crate-removed: "Crate removed from that block."
+  crate-not-here: "&cThat block is not a crate."
+  keys-given: "Gave {amount} {crate} key(s) to {player}."
+  keys-taken: "Took {amount} {crate} key(s) from {player}."
+  keys-received: "You received {amount} {crate} key(s)!"
+  admin-given: "Gave {amount} one-time use(s) of {kit} to {player}."
+  admin-reset: "Reset {kit} cooldown for {player}."

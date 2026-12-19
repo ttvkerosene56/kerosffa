@@ -24,6 +24,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
+import com.keros.ffa.premium.KitManager;
 
 public final class FfaManager {
     private final JavaPlugin plugin;
@@ -37,9 +38,14 @@ public final class FfaManager {
     private Location lobbySpawn;
     private GameMode gameMode = GameMode.SURVIVAL;
     private boolean preventItemDrop = true;
+    private KitManager kitManager;
 
     public FfaManager(JavaPlugin plugin) {
         this.plugin = plugin;
+    }
+
+    public void setKitManager(KitManager kitManager) {
+        this.kitManager = kitManager;
     }
 
     public void reloadSettings() {
@@ -115,7 +121,10 @@ public final class FfaManager {
         portalLocked.remove(id);
         player.getInventory().clear();
         player.setGameMode(gameMode);
-        giveKit(player);
+        // A premium kit picked in the lobby replaces the default kit.
+        if (kitManager == null || !kitManager.deliverPending(player)) {
+            giveKit(player);
+        }
         player.teleport(randomSpawn(player));
     }
 
