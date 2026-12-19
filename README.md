@@ -11,6 +11,7 @@ A lobby-portal free-for-all plugin for Paper 1.21.11+.
 - Ops can add FFA spawn points in-game.
 - Players fight until death, then respawn in the lobby with their previous inventory, armor, and game mode.
 - Supports separate per-server configuration for forked installations.
+- Rank system, premium kits on cooldowns, and crates that unlock kits (see below).
 
 ## Build
 
@@ -18,7 +19,7 @@ A lobby-portal free-for-all plugin for Paper 1.21.11+.
 mvn package
 ```
 
-The plugin jar is generated at `target/keros-ffa-1.2.0.jar`.
+The plugin jar is generated at `target/keros-ffa-1.3.0.jar`.
 
 ## Setup
 
@@ -76,3 +77,34 @@ The `kerosffa.admin` permission defaults to ops.
 ## Per-server forks
 
 Copy this repository for each server you operate, then change `server-name`, `lobby-spawn`, `portal-from`, `portal-to`, `spawns`, `kit`, and `messages` in `src/main/resources/config.yml`. You can also change the plugin name and package in `plugin.yml` and the Java sources when creating a distinct fork.
+
+## Ranks, premium kits and crates
+
+Everything lives in `plugins/KerosFFA/premium.yml` (ranks, kits, crates, messages). Player data (ranks, cooldowns, one-time kit uses, crate keys, crate blocks) is saved in `plugins/KerosFFA/data.yml`. `/ffa reload` reloads both.
+
+**Ranks.** There are 3 ranks (`rank1`, `rank2`, `rank3`, lowest to highest) plus "no rank". Rename them by editing `name` in `premium.yml` (and `default-rank-name` for no rank). Keep the ids as they are. A player's rank is the higher of the one set with `/rank set <player> <rank|none>` (id or name works), or the highest `kerosffa.rank.<id>` permission they have, so LuckPerms groups work. Ops count as top rank.
+
+**Kits.** Each kit has a minimum rank (`none` = everyone) and a cooldown in seconds. `/kit` opens the menu.
+- In the lobby, picking a kit selects it. It replaces the default kit the next time you enter the FFA, and the cooldown starts then.
+- Inside the FFA, picking a kit gives it right away and starts the cooldown.
+- Item format: `MATERIAL[:amount[:enchant=level,...]]`, for example `DIAMOND_SWORD::sharpness=3`. Armor is auto-equipped.
+- `crate-only: true` kits can only be used through one-time uses.
+
+**Daily rank rewards.** Each rank gives crate keys once a day (`daily.cooldown-hours`). Set the rewards per rank in `premium.yml` under `daily-rewards` (crate id and amount), so you can change them whenever your prices change, then run `/ffa reload`. Players get the rewards of their current rank only (they don't stack). With `daily.auto-claim: true` keys arrive automatically on join and while online; set it to `false` and players use `/daily`.
+
+**Crate keys** are a saved number per player and crate, not items. Give them with `/crate give`, check them with `/crate keys`.
+
+**Crates.** Right-click or left-click a crate block (or run `/crate open <crate>`) to open a 3-row GUI with the crate's kits in the middle row. Click one to spend 1 key and get **one use** of that kit. A one-time use ignores rank and cooldown and is used up when you get the kit. Winning the same kit twice gives 2 uses. To place a crate, look at a block and run `/crate set <crate>`.
+
+| Command | Permission | Description |
+| --- | --- | --- |
+| `/kit [name]` | `kerosffa.kit` (default) | Open the kit menu or pick a kit |
+| `/kit give <player> <kit> [amount]` | `kerosffa.admin` | Give one-time uses of a kit |
+| `/kit reset <player> <kit>` | `kerosffa.admin` | Reset a kit cooldown |
+| `/rank` / `/rank list` / `/rank get <player>` | none | View ranks |
+| `/rank set <player> <rank\|none>` | `kerosffa.admin` | Set or clear a player's rank |
+| `/daily` / `/daily info` | `kerosffa.daily` (default) | Claim your daily reward / see every rank's rewards |
+| `/crate keys [player]` | none (`kerosffa.admin` to view others) | Show crate key balances |
+| `/crate list` / `/crate open <crate>` | none | List crates / open a crate GUI |
+| `/crate give\|take <player> <crate> [amount]` | `kerosffa.admin` | Add or remove crate keys |
+| `/crate set <crate>` / `/crate remove` | `kerosffa.admin` | Turn the block you look at into a crate, or remove it |

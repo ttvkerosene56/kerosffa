@@ -63,6 +63,7 @@ public final class FfaCommand implements CommandExecutor {
 
         plugin.reloadConfig();
         manager.reloadSettings();
+        plugin.reloadPremium();
         manager.sendMessage(sender, "reloaded");
     }
 
