@@ -2,8 +2,11 @@ package com.keros.ffa.premium;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -90,5 +93,34 @@ public final class PlayerData {
     public void setCrateBlocks(List<String> entries) {
         yaml.set("crate-blocks", entries);
         save();
+    }
+
+    public int kills(UUID id) {
+        return yaml.getInt(path(id) + ".kills", 0);
+    }
+
+    public void addKill(UUID id) {
+        yaml.set(path(id) + ".kills", kills(id) + 1);
+        save();
+    }
+
+    public Map<UUID, Integer> killCounts() {
+        Map<UUID, Integer> counts = new HashMap<>();
+        ConfigurationSection players = yaml.getConfigurationSection("players");
+        if (players == null) {
+            return counts;
+        }
+
+        for (String key : players.getKeys(false)) {
+            try {
+                UUID id = UUID.fromString(key);
+                int kills = yaml.getInt(path(id) + ".kills", 0);
+                if (kills > 0) {
+                    counts.put(id, kills);
+                }
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        return counts;
     }
 }

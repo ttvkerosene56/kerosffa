@@ -2,6 +2,7 @@ server-name: "Default FFA"
 prevent-item-drop: true
 game-mode: SURVIVAL
 lobby-spawn: ""
+leaderboard-spawn: ""
 portal-from: ""
 portal-to: ""
 spawns: []

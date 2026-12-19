@@ -1,5 +1,5 @@
 name: KerosFFA
-version: '1.3.0'
+version: '1.4.0'
 main: com.keros.ffa.KerosFFA
 api-version: '1.21'
 description: Kero's FFA
@@ -12,6 +12,12 @@ commands:
   lobby:
     description: Kero's FFA lobby commands
     usage: '/lobby set <x> <y> <z>'
+  leaderboard:
+    description: View the kill leaderboard
+    usage: '/leaderboard'
+  leaderboardspawn:
+    description: Manage the lobby leaderboard display
+    usage: '/leaderboardspawn <set|remove>'
   kit:
     description: Open the premium kit menu or claim a kit
     usage: '/kit [name]'
