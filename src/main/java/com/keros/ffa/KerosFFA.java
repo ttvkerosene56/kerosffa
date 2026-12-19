@@ -14,6 +14,8 @@ public final class KerosFFA extends JavaPlugin {
 
         Objects.requireNonNull(getCommand("ffa"), "FFA command is missing from plugin.yml")
                 .setExecutor(new FfaCommand(this, ffaManager));
+        Objects.requireNonNull(getCommand("lobby"), "Lobby command is missing from plugin.yml")
+                .setExecutor(new LobbyCommand(ffaManager));
         getServer().getPluginManager().registerEvents(new FfaListener(ffaManager), this);
 
         getLogger().info("Kero's FFA enabled for " + ffaManager.serverName());

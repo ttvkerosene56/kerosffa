@@ -1,8 +1,9 @@
 server-name: "Default FFA"
 prevent-item-drop: true
 game-mode: SURVIVAL
-portal-blocks:
-  - NETHER_PORTAL
+lobby-spawn: ""
+portal-from: ""
+portal-to: ""
 spawns: []
 kit:
   - IRON_SWORD
@@ -15,5 +16,8 @@ messages:
   entered: "You entered {server}. Fight until death!"
   died: "You died and returned to the lobby."
   reloaded: "Kero's FFA configuration reloaded."
+  portal-set: "FFA portal region updated."
+  spawn-added: "FFA spawn point added."
+  lobby-set: "Lobby spawn updated."
   player-list: "Online players in {server} ({count}): {players}"
   no-players: "No players are currently in {server}."
