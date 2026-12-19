@@ -1,5 +1,5 @@
 name: KerosFFA
-version: '1.0.0'
+version: '1.2.0'
 main: com.keros.ffa.KerosFFA
 api-version: '1.21'
 description: Kero's FFA
@@ -7,18 +7,18 @@ authors: [ttvkerosene56]
 commands:
   ffa:
     description: Kero's FFA commands
-    usage: '/ffa <join|leave|list|reload>'
+    usage: '/ffa <list|reload|portal|spawn>'
     aliases: [kerosffa]
+  lobby:
+    description: Kero's FFA lobby commands
+    usage: '/lobby set <x> <y> <z>'
 permissions:
-  kerosffa.join:
-    description: Allows joining FFA
-    default: true
-  kerosffa.leave:
-    description: Allows leaving FFA
-    default: true
   kerosffa.list:
     description: Allows listing FFA players
     default: true
   kerosffa.reload:
     description: Allows reloading Kero's FFA
+    default: op
+  kerosffa.admin:
+    description: Allows managing Kero's FFA locations
     default: op

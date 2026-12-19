@@ -1,7 +1,9 @@
 server-name: "Default FFA"
-join-enabled: true
 prevent-item-drop: true
 game-mode: SURVIVAL
+lobby-spawn: ""
+portal-from: ""
+portal-to: ""
 spawns: []
 kit:
   - IRON_SWORD
@@ -11,11 +13,11 @@ kit:
   - LEATHER_LEGGINGS
   - LEATHER_BOOTS
 messages:
-  joined: "You joined {server}."
-  left: "You left {server}."
-  already-joined: "You are already in {server}."
-  not-joined: "You are not in {server}."
-  join-disabled: "{server} is not accepting players right now."
+  entered: "You entered {server}. Fight until death!"
+  died: "You died and returned to the lobby."
   reloaded: "Kero's FFA configuration reloaded."
+  portal-set: "FFA portal region updated."
+  spawn-added: "FFA spawn point added."
+  lobby-set: "Lobby spawn updated."
   player-list: "Online players in {server} ({count}): {players}"
   no-players: "No players are currently in {server}."
