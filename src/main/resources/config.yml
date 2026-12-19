@@ -1,0 +1,21 @@
+server-name: "Default FFA"
+join-enabled: true
+prevent-item-drop: true
+game-mode: SURVIVAL
+spawns: []
+kit:
+  - IRON_SWORD
+  - BOW
+  - ARROW:16
+  - LEATHER_CHESTPLATE
+  - LEATHER_LEGGINGS
+  - LEATHER_BOOTS
+messages:
+  joined: "You joined {server}."
+  left: "You left {server}."
+  already-joined: "You are already in {server}."
+  not-joined: "You are not in {server}."
+  join-disabled: "{server} is not accepting players right now."
+  reloaded: "Kero's FFA configuration reloaded."
+  player-list: "Online players in {server} ({count}): {players}"
+  no-players: "No players are currently in {server}."
