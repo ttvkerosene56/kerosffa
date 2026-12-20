@@ -10,6 +10,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -292,7 +293,12 @@ public final class KitManager {
     public List<String> itemLines(Kit kit) {
         List<String> lines = new ArrayList<>();
         for (ItemStack item : kit.items()) {
-            String line = "&8- &f" + item.getAmount() + "x " + pretty(item.getType());
+            String name = pretty(item.getType());
+            ItemMeta meta = item.getItemMeta();
+            if (meta != null && meta.hasDisplayName()) {
+                name = PlainTextComponentSerializer.plainText().serialize(meta.displayName());
+            }
+            String line = "&8- &f" + item.getAmount() + "x " + name;
             if (!item.getEnchantments().isEmpty()) {
                 line += " &5(enchanted)";
             }
