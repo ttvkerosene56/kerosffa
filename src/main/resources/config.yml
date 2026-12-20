@@ -23,3 +23,448 @@ messages:
   lobby-set: "Lobby spawn updated."
   player-list: "Online players in {server} ({count}): {players}"
   no-players: "No players are currently in {server}."
+
+# ---- Bundled Altar ability settings (from Altar 1.4.0 by CatAdmirer) ----
+# ARC 1
+
+# Bloodlust
+
+# still looking for a better way to store this :Cry:
+blood-lust-level: 0
+
+# format is 0.15 is 15%
+bleed-chance: 0.15
+
+bleed-damage: 1
+
+bleed-time: 10
+
+# Vulcan
+
+
+# basically vulcan damage
+vulcan-power: 20
+vulcan-arrow-damage: 4
+
+# Frost Scythe
+
+# The like explosion power of the frost scythe idk how else to explain
+scythe-power: 20
+
+ZOMBIE:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+CAMEL:
+  health: 30
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+COW:
+  health: 10
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+CREAKING:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+DOLPHIN:
+  health: 10
+  flight: false
+  SurviveOnLand: false
+  SurviveInWater: true
+DONKEY:
+  health: 12
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+DROWNED:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+HUSK:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+GUARDIAN:
+  health: 30
+  flight: false
+  SurviveOnLand: false
+  SurviveInWater: true
+ENDERMAN:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: false
+ELDER_GUARDIAN:
+  health: 40
+  flight: false
+  SurviveOnLand: false
+  SurviveInWater: true
+ALLAY:
+  health: 8
+  flight: true
+  SurviveOnLand: true
+  SurviveInWater: true
+ENDERMITE:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: false
+FOX:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+GOAT:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+COD:
+  health: 2
+  flight: false
+  SurviveOnLand: false
+  SurviveInWater: true
+BREEZE:
+  health: 28
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+BOGGED:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+GLOW_SQUID:
+  health: 10
+  flight: false
+  SurviveOnLand: false
+  SurviveInWater: true
+BLAZE:
+  health: 20
+  flight: true
+  SurviveOnLand: true
+  SurviveInWater: false
+BEE:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+BAT:
+  health: 6
+  flight: true
+  SurviveOnLand: true
+  SurviveInWater: true
+AXOLOTL:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+ARMADILLO:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+SHULKER:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+PIGLIN:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+PIGLIN_BRUTE:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+SHEEP:
+  health: 10
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+CHICKEN:
+  health: 6
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+CREEPER:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+EVOKER:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+VEX:
+  health: 8
+  flight: true
+  SurviveOnLand: true
+  SurviveInWater: true
+FROG:
+  health: 10
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+GHAST:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+HORSE:
+  health: 16
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+ZOMBIE_VILLAGER:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+ZOGLIN:
+  health: 18
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+SQUID:
+  health: 10
+  flight: false
+  SurviveOnLand: false
+  SurviveInWater: true
+WARDEN:
+  health: 40
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+CAT:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+CAVE_SPIDER:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+RABBIT:
+  health: 6
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+STRAY:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+SALMON:
+  health: 1
+  flight: false
+  SurviveOnLand: false
+  SurviveInWater: true
+VINDICATOR:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+PUFFERFISH:
+  health: 6
+  flight: false
+  SurviveOnLand: false
+  SurviveInWater: true
+POLAR_BEAR:
+  health: 28
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+WOLF:
+  health: 10
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+PHANTOM:
+  health: 12
+  flight: true
+  SurviveOnLand: true
+  SurviveInWater: true
+HOGLIN:
+  health: 18
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+WANDERING_TRADER:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+WITHER_SKELETON:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+WITCH:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+ZOMBIE_HORSE:
+  health: 18
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+ZOMBIFIED_PIGLIN:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+SLIME:
+  health: 10
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+SNIFFER:
+  health: 18
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+PANDA:
+  health: 10
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+TADPOLE:
+  health: 2
+  flight: false
+  SurviveOnLand: false
+  SurviveInWater: true
+STRIDER:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+PARROT:
+  health: 6
+  flight: true
+  SurviveOnLand: true
+  SurviveInWater: true
+OCELOT:
+  health: 6
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+TURTLE:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+SKELETON:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+TROPICAL_FISH:
+  health: 1
+  flight: false
+  SurviveOnLand: false
+  SurviveInWater: true
+TRADER_LLAMA:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+SILVERFISH:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+MAGMA_CUBE:
+  health: 10
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+MULE:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+MOOSHROOM:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+IRON_GOLEM:
+  health: 30
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+RAVAGER:
+  health: 30
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+LLAMA:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+VILLAGER:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+SPIDER:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+SNOW_GOLEM:
+  health: 12
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+PILLAGER:
+  health: 20
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+SKELETON_HORSE:
+  health: 8
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+PIG:
+  health: 6
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+ENDER_DRAGON:
+  health: 40
+  flight: true
+  SurviveOnLand: true
+  SurviveInWater: true
+WITHER:
+  health: 40
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+ILLUSIONER:
+  health: 24
+  flight: false
+  SurviveOnLand: true
+  SurviveInWater: true
+
+# ARC 2
+
+# MISC
+
+# does what it says, but makes wand of illusion mob passives not work
+work-with-lifesteal: false
