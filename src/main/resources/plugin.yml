@@ -4,6 +4,7 @@ main: com.keros.ffa.KerosFFA
 api-version: '1.21'
 description: Kero's FFA
 authors: [ttvkerosene56]
+softdepend: [Altar]
 commands:
   ffa:
     description: Kero's FFA commands

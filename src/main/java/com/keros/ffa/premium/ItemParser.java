@@ -14,6 +14,9 @@ final class ItemParser {
     }
 
     static ItemStack parse(String entry, Logger log) {
+        if (AltarHook.isAltarEntry(entry)) {
+            return AltarHook.parse(entry, log);
+        }
         String[] parts = entry.split(":", 3);
         Material material = Material.matchMaterial(parts[0].trim());
         if (material == null || !material.isItem()) {

@@ -60,7 +60,7 @@ spawns:
   - "ffa_world,10,64,10"
 ```
 
-Location values use `world_name,x,y,z`. Kit entries use a Bukkit material name with an optional amount, such as `IRON_SWORD`, `BOW`, or `ARROW:16`. If `spawns` is empty, players use the current world's spawn.
+Location values use `world_name,x,y,z`. Kit entries use a Bukkit material name with an optional amount, such as `IRON_SWORD`, `BOW`, or `ARROW:16`. If the Altar plugin is installed, entries can also use `altar:<key>` (for example `altar:hyperion`) to give Altar items in the default kit. If `spawns` is empty, players use the current world's spawn.
 
 ## Commands
 
@@ -88,6 +88,7 @@ Everything lives in `plugins/KerosFFA/premium.yml` (ranks, kits, crates, message
 - In the lobby, picking a kit selects it. It replaces the default kit the next time you enter the FFA, and the cooldown starts then.
 - Inside the FFA, picking a kit gives it right away and starts the cooldown.
 - Item format: `MATERIAL[:amount[:enchant=level,...]]`, for example `DIAMOND_SWORD::sharpness=3`. Armor is auto-equipped.
+- With the Altar plugin installed, `altar:<key>[:amount]` entries (for example `altar:hyperion`) add Altar items to a kit. Available keys: `hyperion`, `bloodlust`, `frostscythe`, `boneblade`, `nightpiercer`, `vulcancrossbow`, `wandofillusion`, `pureblade`, `windweaver`, `copperpick`, `crazyslots`, `fabricator`, `illusioncore`, `vulcanskull`, `vampireshard`, `hyperionshard`, `wardenheart`, `weaponhandle`, `nightpiercershard`. Without Altar, these entries are skipped with a warning.
 - `crate-only: true` kits can only be used through one-time uses.
 
 **Daily rank rewards.** Each rank gives crate keys once a day (`daily.cooldown-hours`). Set the rewards per rank in `premium.yml` under `daily-rewards` (crate id and amount), so you can change them whenever your prices change, then run `/ffa reload`. Players get the rewards of their current rank only (they don't stack). With `daily.auto-claim: true` keys arrive automatically on join and while online; set it to `false` and players use `/daily`.

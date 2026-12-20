@@ -24,6 +24,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
+import com.keros.ffa.premium.AltarHook;
 import com.keros.ffa.premium.KitManager;
 
 public final class FfaManager {
@@ -297,6 +298,13 @@ public final class FfaManager {
     private List<ItemStack> parseKit(List<String> entries) {
         List<ItemStack> items = new ArrayList<>();
         for (String entry : entries) {
+            if (AltarHook.isAltarEntry(entry)) {
+                ItemStack altarItem = AltarHook.parse(entry, plugin.getLogger());
+                if (altarItem != null) {
+                    items.add(altarItem);
+                }
+                continue;
+            }
             String[] parts = entry.split(":");
             Material material = Material.matchMaterial(parts[0]);
             if (material == null || !material.isItem()) {

@@ -42,6 +42,12 @@ ranks:
 #   "DIAMOND_SWORD::sharpness=3,unbreaking=2"   (empty amount = 1)
 #   "ARROW:32"
 # Armor pieces are auto-equipped.
+# Altar items (needs the Altar plugin installed):  altar:<key>[:amount]
+#   "altar:hyperion", "altar:bloodlust", "altar:frostscythe:1"
+#   Keys: hyperion, bloodlust, frostscythe, boneblade, nightpiercer, vulcancrossbow,
+#         wandofillusion, pureblade, windweaver, copperpick, crazyslots, fabricator,
+#         illusioncore, vulcanskull, vampireshard, hyperionshard, wardenheart,
+#         weaponhandle, nightpiercershard
 # rank:       lowest rank that can use the kit (rank1/rank2/rank3), or "none" for everyone
 # cooldown:   seconds between uses (rank use only)
 # crate-only: true = not available by rank, only through one-time uses won from crates
