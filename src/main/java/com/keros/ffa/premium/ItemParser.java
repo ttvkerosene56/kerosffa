@@ -1,5 +1,6 @@
 package com.keros.ffa.premium;
 
+import com.keros.ffa.altar.AltarItems;
 import java.util.Locale;
 import java.util.logging.Logger;
 import org.bukkit.Material;
@@ -14,8 +15,8 @@ final class ItemParser {
     }
 
     static ItemStack parse(String entry, Logger log) {
-        if (AltarHook.isAltarEntry(entry)) {
-            return AltarHook.parse(entry, log);
+        if (AltarItems.isAltarEntry(entry)) {
+            return AltarItems.parse(entry, log);
         }
         String[] parts = entry.split(":", 3);
         Material material = Material.matchMaterial(parts[0].trim());

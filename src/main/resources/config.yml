@@ -5,8 +5,8 @@ lobby-spawn: ""
 portal-from: ""
 portal-to: ""
 spawns: []
-# Kit entries: MATERIAL[:amount]. To use Altar items instead, the Altar plugin must be
-# installed and an entry looks like "altar:<key>", e.g. "altar:hyperion" or "altar:bloodlust".
+# Kit entries: MATERIAL[:amount]. Built-in Altar items use "altar:<key>",
+# e.g. "altar:hyperion" or "altar:bloodlust".
 kit:
   - IRON_SWORD
   - BOW

@@ -42,7 +42,7 @@ ranks:
 #   "DIAMOND_SWORD::sharpness=3,unbreaking=2"   (empty amount = 1)
 #   "ARROW:32"
 # Armor pieces are auto-equipped.
-# Altar items (needs the Altar plugin installed):  altar:<key>[:amount]
+# Built-in Altar items (item code by CatAdmirer):  altar:<key>[:amount]
 #   "altar:hyperion", "altar:bloodlust", "altar:frostscythe:1"
 #   Keys: hyperion, bloodlust, frostscythe, boneblade, nightpiercer, vulcancrossbow,
 #         wandofillusion, pureblade, windweaver, copperpick, crazyslots, fabricator,
